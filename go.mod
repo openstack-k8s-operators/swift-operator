@@ -14,6 +14,7 @@ require (
 	github.com/openstack-k8s-operators/lib-common/modules/ansible v0.6.1-0.20261207152910-009c9c508f8b
 	github.com/openstack-k8s-operators/lib-common/modules/common v0.6.1-0.20261207152910-009c9c508f8b
 	github.com/openstack-k8s-operators/lib-common/modules/openstack v0.6.1-0.20261207152910-009c9c508f8b
+	github.com/openstack-k8s-operators/lib-common/modules/test v0.6.1-0.20261128200918-753b8d1c1526
 	github.com/openstack-k8s-operators/swift-operator/api v0.0.0-00010101000000-000000000000
 	k8s.io/api v0.33.13
 	k8s.io/apimachinery v0.33.13
