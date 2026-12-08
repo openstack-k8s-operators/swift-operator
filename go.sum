@@ -130,6 +130,8 @@ github.com/openstack-k8s-operators/lib-common/modules/openstack v0.6.1-0.2026120
 github.com/openstack-k8s-operators/lib-common/modules/openstack v0.6.1-0.20261207152910-009c9c508f8b/go.mod h1:rWA4inl+nKEfKQwunMuWT7g9nT/iE5J2rPQhlfsOvfI=
 github.com/openstack-k8s-operators/lib-common/modules/storage v0.6.1-0.20261128200918-753b8d1c1526 h1:hLi+Ql9+Q7qQ2lrMg7naXvF9KLXVq5KjeFtPaQyLDQQ=
 github.com/openstack-k8s-operators/lib-common/modules/storage v0.6.1-0.20261128200918-753b8d1c1526/go.mod h1:a7cwXeo63Ce+d/BoQnfK5Qnwxi6B18F7zZlRvSd4XXA=
+github.com/openstack-k8s-operators/lib-common/modules/test v0.6.1-0.20261128200918-753b8d1c1526 h1:n9o853r5inzE90dYuYsepHxiC4+CwSeNYCRlkwta9fY=
+github.com/openstack-k8s-operators/lib-common/modules/test v0.6.1-0.20261128200918-753b8d1c1526/go.mod h1:n8vhem98f8sW/Yd4KFmngEHA04kWWNI/WZ9mTG9tOSo=
 github.com/pkg/errors v0.9.1 h1:FEBLx1zS214owpjy7qsBeixbURkuhQAwrK5UwLGTwt4=
 github.com/pkg/errors v0.9.1/go.mod h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINEl0=
 github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
