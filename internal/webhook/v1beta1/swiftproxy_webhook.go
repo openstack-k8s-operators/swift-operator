@@ -19,12 +19,9 @@ package v1beta1
 
 import (
 	"context"
-	"fmt"
 
-	"k8s.io/apimachinery/pkg/runtime"
 	ctrl "sigs.k8s.io/controller-runtime"
 	logf "sigs.k8s.io/controller-runtime/pkg/log"
-	"sigs.k8s.io/controller-runtime/pkg/webhook"
 	"sigs.k8s.io/controller-runtime/pkg/webhook/admission"
 
 	swiftv1beta1 "github.com/openstack-k8s-operators/swift-operator/api/v1beta1"
@@ -36,7 +33,7 @@ var swiftproxylog = logf.Log.WithName("swiftproxy-resource")
 
 // SetupSwiftProxyWebhookWithManager registers the webhook for SwiftProxy in the manager.
 func SetupSwiftProxyWebhookWithManager(mgr ctrl.Manager) error {
-	return ctrl.NewWebhookManagedBy(mgr).For(&swiftv1beta1.SwiftProxy{}).
+	return ctrl.NewWebhookManagedBy(mgr, &swiftv1beta1.SwiftProxy{}).
 		WithValidator(&SwiftProxyCustomValidator{}).
 		WithDefaulter(&SwiftProxyCustomDefaulter{}).
 		Complete()
@@ -53,15 +50,10 @@ type SwiftProxyCustomDefaulter struct {
 	// TODO(user): Add more fields as needed for defaulting
 }
 
-var _ webhook.CustomDefaulter = &SwiftProxyCustomDefaulter{}
+var _ admission.Defaulter[*swiftv1beta1.SwiftProxy] = &SwiftProxyCustomDefaulter{}
 
 // Default implements webhook.CustomDefaulter so a webhook will be registered for the Kind SwiftProxy.
-func (d *SwiftProxyCustomDefaulter) Default(_ context.Context, obj runtime.Object) error {
-	swiftproxy, ok := obj.(*swiftv1beta1.SwiftProxy)
-
-	if !ok {
-		return fmt.Errorf("expected a SwiftProxy object but got %T: %w", obj, ErrInvalidObjectType)
-	}
+func (d *SwiftProxyCustomDefaulter) Default(_ context.Context, swiftproxy *swiftv1beta1.SwiftProxy) error {
 	swiftproxylog.Info("Defaulting for SwiftProxy", "name", swiftproxy.GetName())
 
 	// Call the Default method on the SwiftProxy type
@@ -84,14 +76,10 @@ type SwiftProxyCustomValidator struct {
 	// TODO(user): Add more fields as needed for validation
 }
 
-var _ webhook.CustomValidator = &SwiftProxyCustomValidator{}
+var _ admission.Validator[*swiftv1beta1.SwiftProxy] = &SwiftProxyCustomValidator{}
 
 // ValidateCreate implements webhook.CustomValidator so a webhook will be registered for the type SwiftProxy.
-func (v *SwiftProxyCustomValidator) ValidateCreate(_ context.Context, obj runtime.Object) (admission.Warnings, error) {
-	swiftproxy, ok := obj.(*swiftv1beta1.SwiftProxy)
-	if !ok {
-		return nil, fmt.Errorf("expected a SwiftProxy object but got %T: %w", obj, ErrInvalidObjectType)
-	}
+func (v *SwiftProxyCustomValidator) ValidateCreate(_ context.Context, swiftproxy *swiftv1beta1.SwiftProxy) (admission.Warnings, error) {
 	swiftproxylog.Info("Validation for SwiftProxy upon creation", "name", swiftproxy.GetName())
 
 	// Call the ValidateCreate method on the SwiftProxy type
@@ -99,11 +87,7 @@ func (v *SwiftProxyCustomValidator) ValidateCreate(_ context.Context, obj runtim
 }
 
 // ValidateUpdate implements webhook.CustomValidator so a webhook will be registered for the type SwiftProxy.
-func (v *SwiftProxyCustomValidator) ValidateUpdate(_ context.Context, oldObj, newObj runtime.Object) (admission.Warnings, error) {
-	swiftproxy, ok := newObj.(*swiftv1beta1.SwiftProxy)
-	if !ok {
-		return nil, fmt.Errorf("expected a SwiftProxy object for the newObj but got %T: %w", newObj, ErrInvalidObjectType)
-	}
+func (v *SwiftProxyCustomValidator) ValidateUpdate(_ context.Context, oldObj, swiftproxy *swiftv1beta1.SwiftProxy) (admission.Warnings, error) {
 	swiftproxylog.Info("Validation for SwiftProxy upon update", "name", swiftproxy.GetName())
 
 	// Call the ValidateUpdate method on the SwiftProxy type
@@ -111,11 +95,7 @@ func (v *SwiftProxyCustomValidator) ValidateUpdate(_ context.Context, oldObj, ne
 }
 
 // ValidateDelete implements webhook.CustomValidator so a webhook will be registered for the type SwiftProxy.
-func (v *SwiftProxyCustomValidator) ValidateDelete(_ context.Context, obj runtime.Object) (admission.Warnings, error) {
-	swiftproxy, ok := obj.(*swiftv1beta1.SwiftProxy)
-	if !ok {
-		return nil, fmt.Errorf("expected a SwiftProxy object but got %T: %w", obj, ErrInvalidObjectType)
-	}
+func (v *SwiftProxyCustomValidator) ValidateDelete(_ context.Context, swiftproxy *swiftv1beta1.SwiftProxy) (admission.Warnings, error) {
 	swiftproxylog.Info("Validation for SwiftProxy upon deletion", "name", swiftproxy.GetName())
 
 	// Call the ValidateDelete method on the SwiftProxy type

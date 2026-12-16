@@ -20,12 +20,9 @@ package v1beta1
 import (
 	"context"
 	"errors"
-	"fmt"
 
-	"k8s.io/apimachinery/pkg/runtime"
 	ctrl "sigs.k8s.io/controller-runtime"
 	logf "sigs.k8s.io/controller-runtime/pkg/log"
-	"sigs.k8s.io/controller-runtime/pkg/webhook"
 	"sigs.k8s.io/controller-runtime/pkg/webhook/admission"
 
 	swiftv1beta1 "github.com/openstack-k8s-operators/swift-operator/api/v1beta1"
@@ -42,7 +39,7 @@ var swiftlog = logf.Log.WithName("swift-resource")
 
 // SetupSwiftWebhookWithManager registers the webhook for Swift in the manager.
 func SetupSwiftWebhookWithManager(mgr ctrl.Manager) error {
-	return ctrl.NewWebhookManagedBy(mgr).For(&swiftv1beta1.Swift{}).
+	return ctrl.NewWebhookManagedBy(mgr, &swiftv1beta1.Swift{}).
 		WithValidator(&SwiftCustomValidator{}).
 		WithDefaulter(&SwiftCustomDefaulter{}).
 		Complete()
@@ -59,15 +56,10 @@ type SwiftCustomDefaulter struct {
 	// TODO(user): Add more fields as needed for defaulting
 }
 
-var _ webhook.CustomDefaulter = &SwiftCustomDefaulter{}
+var _ admission.Defaulter[*swiftv1beta1.Swift] = &SwiftCustomDefaulter{}
 
 // Default implements webhook.CustomDefaulter so a webhook will be registered for the Kind Swift.
-func (d *SwiftCustomDefaulter) Default(_ context.Context, obj runtime.Object) error {
-	swift, ok := obj.(*swiftv1beta1.Swift)
-
-	if !ok {
-		return fmt.Errorf("expected an Swift object but got %T: %w", obj, ErrInvalidObjectType)
-	}
+func (d *SwiftCustomDefaulter) Default(_ context.Context, swift *swiftv1beta1.Swift) error {
 	swiftlog.Info("Defaulting for Swift", "name", swift.GetName())
 
 	// Call the Default method on the Swift type
@@ -90,14 +82,10 @@ type SwiftCustomValidator struct {
 	// TODO(user): Add more fields as needed for validation
 }
 
-var _ webhook.CustomValidator = &SwiftCustomValidator{}
+var _ admission.Validator[*swiftv1beta1.Swift] = &SwiftCustomValidator{}
 
 // ValidateCreate implements webhook.CustomValidator so a webhook will be registered for the type Swift.
-func (v *SwiftCustomValidator) ValidateCreate(_ context.Context, obj runtime.Object) (admission.Warnings, error) {
-	swift, ok := obj.(*swiftv1beta1.Swift)
-	if !ok {
-		return nil, fmt.Errorf("expected a Swift object but got %T: %w", obj, ErrInvalidObjectType)
-	}
+func (v *SwiftCustomValidator) ValidateCreate(_ context.Context, swift *swiftv1beta1.Swift) (admission.Warnings, error) {
 	swiftlog.Info("Validation for Swift upon creation", "name", swift.GetName())
 
 	// Call the ValidateCreate method on the Swift type
@@ -105,11 +93,7 @@ func (v *SwiftCustomValidator) ValidateCreate(_ context.Context, obj runtime.Obj
 }
 
 // ValidateUpdate implements webhook.CustomValidator so a webhook will be registered for the type Swift.
-func (v *SwiftCustomValidator) ValidateUpdate(_ context.Context, oldObj, newObj runtime.Object) (admission.Warnings, error) {
-	swift, ok := newObj.(*swiftv1beta1.Swift)
-	if !ok {
-		return nil, fmt.Errorf("expected a Swift object for the newObj but got %T: %w", newObj, ErrInvalidObjectType)
-	}
+func (v *SwiftCustomValidator) ValidateUpdate(_ context.Context, oldObj, swift *swiftv1beta1.Swift) (admission.Warnings, error) {
 	swiftlog.Info("Validation for Swift upon update", "name", swift.GetName())
 
 	// Call the ValidateUpdate method on the Swift type
@@ -117,11 +101,7 @@ func (v *SwiftCustomValidator) ValidateUpdate(_ context.Context, oldObj, newObj 
 }
 
 // ValidateDelete implements webhook.CustomValidator so a webhook will be registered for the type Swift.
-func (v *SwiftCustomValidator) ValidateDelete(_ context.Context, obj runtime.Object) (admission.Warnings, error) {
-	swift, ok := obj.(*swiftv1beta1.Swift)
-	if !ok {
-		return nil, fmt.Errorf("expected a Swift object but got %T: %w", obj, ErrInvalidObjectType)
-	}
+func (v *SwiftCustomValidator) ValidateDelete(_ context.Context, swift *swiftv1beta1.Swift) (admission.Warnings, error) {
 	swiftlog.Info("Validation for Swift upon deletion", "name", swift.GetName())
 
 	// Call the ValidateDelete method on the Swift type
