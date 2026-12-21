@@ -19,21 +19,6 @@
         - swift
 
 - job:
-    name: swift-s2i-content-provider
-    parent: s2i-openstack-container-content-provider
-    description: |
-      Build s2i swift service images for swift-s2i tempest jobs.
-    required-projects:
-      - name: openstack-k8s-operators/s2i-openstack-containers
-        override-checkout: main
-    vars:
-      s2i_ci_images:
-        - swift/swift-account
-        - swift/swift-container
-        - swift/swift-object
-        - swift/swift-proxy-server
-
-- job:
     name: swift-s2i-test
     parent: s2i-test-base
     description: |
